@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta Comercial | ONE NEXUS — Dr. Leonardo Tostes</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080a10;
+    --dark: #0d1220;
+    --navy: #111827;
+    --blue-deep: #1a2a6c;
+    --blue-mid: #2346b0;
+    --blue-royal: #2563eb;
+    --blue-bright: #3b82f6;
+    --blue-light: #60a5fa;
+    --blue-glow: rgba(37,99,235,0.18);
+    --white: #f8fafc;
+    --gray: #94a3b8;
+    --gray-light: #cbd5e1;
+    --accent: #38bdf8;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 20% -10%, rgba(35,70,176,0.22) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 110%, rgba(37,99,235,0.15) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── NAV ─── */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 36px;
+    background: rgba(8,10,16,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(37,99,235,0.12);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-logo-img {
+    width: 48px; height: 48px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .nav-logo-img img {
+    width: 64px; height: 64px;
+    object-fit: cover;
+    object-position: center 15%;
+    mix-blend-mode: screen;
+    filter: drop-shadow(0 0 14px rgba(37,99,235,0.8)) brightness(1.3);
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font-size: 13px;
+    color: var(--gray);
+  }
+
+  .nav-right a {
+    color: var(--gray);
+    text-decoration: none;
+    transition: color 0.2s;
+    font-weight: 500;
+  }
+
+  .nav-right a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: rgba(37,99,235,0.15);
+    border: 1px solid rgba(37,99,235,0.35);
+    color: var(--blue-light) !important;
+    padding: 9px 20px;
+    border-radius: 7px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    letter-spacing: 0.05em;
+    transition: all 0.3s ease !important;
+  }
+
+  .nav-cta:hover {
+    background: rgba(37,99,235,0.3) !important;
+    color: #fff !important;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 100px 24px 60px;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(37,99,235,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(37,99,235,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 100%);
+  }
+
+  .hero-orb {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(37,99,235,0.25) 0%, transparent 70%);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 6s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { transform: translate(-50%,-50%) scale(1); opacity: 0.7; }
+    50% { transform: translate(-50%,-50%) scale(1.08); opacity: 1; }
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(37,99,235,0.12);
+    border: 1px solid rgba(37,99,235,0.35);
+    border-radius: 100px;
+    padding: 8px 20px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue-light);
+    margin-bottom: 32px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .badge-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--blue-bright);
+    box-shadow: 0 0 8px var(--blue-bright);
+    animation: blink 2s ease infinite;
+  }
+
+  @keyframes blink {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .logo-area {
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s ease 0.1s both;
+  }
+
+  .logo-area img {
+    height: 72px;
+    mix-blend-mode: screen;
+    filter: drop-shadow(0 0 20px rgba(37,99,235,0.6)) brightness(1.2);
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(38px, 5.5vw, 80px);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 12px;
+    animation: fadeUp 0.9s ease 0.2s both;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--blue-royal) 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(16px, 2.2vw, 24px);
+    font-weight: 600;
+    color: var(--gray-light);
+    letter-spacing: 0.04em;
+    margin-bottom: 32px;
+    animation: fadeUp 0.9s ease 0.3s both;
+  }
+
+  .hero-desc {
+    max-width: 600px;
+    color: var(--gray);
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 0 auto 48px;
+    animation: fadeUp 0.9s ease 0.4s both;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 0.9s ease 0.5s both;
+  }
+
+  /* ─── STATS ROW ─── */
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 64px;
+    animation: fadeUp 0.9s ease 0.6s both;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--blue-light);
+    letter-spacing: -0.02em;
+  }
+
+  .hero-stat-label {
+    color: var(--gray);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .hero-stat-sep {
+    width: 1px;
+    background: rgba(37,99,235,0.25);
+    align-self: stretch;
+  }
+
+  /* ─── BUTTONS ─── */
+  .btn-primary {
+    background: linear-gradient(135deg, var(--blue-mid), var(--blue-royal));
+    color: #fff;
+    padding: 16px 36px;
+    border-radius: 8px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 32px rgba(37,99,235,0.4);
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(37,99,235,0.6);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--blue-light);
+    padding: 16px 36px;
+    border-radius: 8px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    border: 1px solid rgba(37,99,235,0.4);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(37,99,235,0.1);
+    border-color: var(--blue-royal);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(37,99,235,0.4), transparent);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ─── SECTION ─── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 80px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blue-bright);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--blue-bright);
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+
+  .section-title em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--blue-royal), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-desc {
+    color: var(--gray);
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 600px;
+    margin-bottom: 56px;
+  }
+
+  /* ─── PORQUÊ TRAFEGO PAGO ─── */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .why-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    padding: 32px 28px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .why-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--blue-mid), var(--accent));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .why-card:hover { border-color: rgba(37,99,235,0.3); }
+  .why-card:hover::before { opacity: 1; }
+
+  .why-icon { margin-bottom: 16px; }
+
+  .why-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .why-text {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  /* ─── FASES ─── */
+  .phases-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .phase {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 0;
+    position: relative;
+  }
+
+  .phase:not(:last-child) .phase-line {
+    position: absolute;
+    left: 199px;
+    top: 60px;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, rgba(37,99,235,0.5), rgba(37,99,235,0.05));
+    z-index: 0;
+  }
+
+  .phase-left {
+    padding: 40px 40px 40px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    position: relative;
+    z-index: 1;
+  }
+
+  .phase-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 64px;
+    font-weight: 800;
+    line-height: 1;
+    color: rgba(37,99,235,0.15);
+    letter-spacing: -0.04em;
+  }
+
+  .phase-tag {
+    background: rgba(37,99,235,0.15);
+    border: 1px solid rgba(37,99,235,0.3);
+    color: var(--blue-light);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-top: 8px;
+  }
+
+  .phase-dot {
+    position: absolute;
+    right: -6px;
+    top: 48px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--blue-royal);
+    box-shadow: 0 0 16px rgba(37,99,235,0.8);
+    z-index: 2;
+  }
+
+  .phase-right {
+    padding: 40px 0 40px 48px;
+    border-left: 1px solid rgba(37,99,235,0.2);
+  }
+
+  .phase-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .phase-goal {
+    color: var(--blue-light);
+    font-size: 14px;
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+
+  .deliverables {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .deliverable {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: var(--gray-light);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .deliverable-dot {
+    width: 18px; height: 18px;
+    border-radius: 4px;
+    background: rgba(37,99,235,0.2);
+    border: 1px solid rgba(37,99,235,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .deliverable-dot::after {
+    content: '✓';
+    font-size: 10px;
+    color: var(--blue-light);
+    font-weight: 700;
+  }
+
+  /* ─── PALAVRAS-CHAVE TAG CLOUD ─── */
+  .kw-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .kw-tag {
+    background: rgba(37,99,235,0.08);
+    border: 1px solid rgba(37,99,235,0.25);
+    color: var(--blue-light);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 16px;
+    border-radius: 100px;
+    letter-spacing: 0.03em;
+  }
+
+  /* ─── TIMELINE ─── */
+  .timeline-box {
+    border: 1px solid rgba(37,99,235,0.15);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 40px;
+  }
+
+  .tl-row {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .tl-row:first-child { background: rgba(37,99,235,0.08); }
+  .tl-row:last-child { border-bottom: none; }
+
+  .tl-cell {
+    padding: 20px 28px;
+    font-size: 14px;
+    color: var(--gray);
+    border-right: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .tl-cell:last-child { border-right: none; }
+
+  .tl-cell.header {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue-light);
+  }
+
+  .tl-cell:first-child {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    color: var(--white);
+    font-size: 13px;
+  }
+
+  .tl-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gray-light);
+  }
+
+  .tl-dot::before {
+    content: '●';
+    color: var(--blue-bright);
+    font-size: 8px;
+  }
+
+  /* ─── MÉTRICAS ─── */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .metric-card {
+    background: rgba(37,99,235,0.06);
+    border: 1px solid rgba(37,99,235,0.2);
+    border-radius: 16px;
+    padding: 32px 28px;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+
+  .metric-card:hover {
+    background: rgba(37,99,235,0.12);
+    border-color: rgba(37,99,235,0.45);
+    transform: translateY(-4px);
+  }
+
+  .metric-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--blue-bright);
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+
+  .metric-label {
+    color: var(--gray);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  /* ─── BENEFÍCIOS ─── */
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .benefit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 20px 24px;
+    transition: border-color 0.3s;
+  }
+
+  .benefit-item:hover { border-color: rgba(37,99,235,0.25); }
+
+  .benefit-icon {
+    width: 38px; height: 38px;
+    border-radius: 8px;
+    background: rgba(37,99,235,0.15);
+    border: 1px solid rgba(37,99,235,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .benefit-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+
+  .benefit-text {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  /* ─── INVESTIMENTO ─── */
+  .invest-section {
+    background: linear-gradient(135deg, rgba(26,42,108,0.4) 0%, rgba(13,18,32,0.8) 100%);
+    border: 1px solid rgba(37,99,235,0.25);
+    border-radius: 24px;
+    padding: 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .invest-section::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(37,99,235,0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .invest-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blue-bright);
+    margin-bottom: 16px;
+  }
+
+  .invest-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(20px, 3vw, 32px);
+    font-weight: 800;
+    margin-bottom: 10px;
+    line-height: 1.15;
+  }
+
+  .invest-desc {
+    color: var(--gray);
+    font-size: 15px;
+    margin-bottom: 40px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .payment-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    max-width: 580px;
+    margin: 0 auto 48px;
+  }
+
+  .payment-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 14px;
+    padding: 32px 24px;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .payment-card.featured {
+    background: rgba(37,99,235,0.15);
+    border-color: rgba(37,99,235,0.5);
+  }
+
+  .payment-card.featured::before {
+    content: 'MELHOR OPÇÃO';
+    position: absolute;
+    top: -12px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--blue-royal);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    padding: 4px 14px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  .payment-card:hover {
+    border-color: rgba(37,99,235,0.4);
+    transform: translateY(-3px);
+  }
+
+  .payment-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gray-light);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .payment-price {
+    font-family: 'Syne', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 4px;
+    letter-spacing: -0.02em;
+  }
+
+  .payment-detail {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .payment-badge {
+    display: inline-block;
+    background: rgba(56,189,248,0.15);
+    border: 1px solid rgba(56,189,248,0.3);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-top: 10px;
+  }
+
+  /* ─── INCLUDES ─── */
+  .includes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    margin-top: 40px;
+    text-align: left;
+  }
+
+  .includes-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .includes-title.yes { color: var(--blue-light); }
+  .includes-title.no { color: #f87171; }
+
+  .include-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    color: var(--gray-light);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .inc-icon-svg {
+    width: 18px; height: 18px;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .inc-icon-svg.yes-icon {
+    background: rgba(37,99,235,0.15);
+    border: 1px solid rgba(37,99,235,0.35);
+  }
+
+  .inc-icon-svg.yes-icon::after {
+    content: '';
+    display: block;
+    width: 10px; height: 7px;
+    border-left: 2px solid #60a5fa;
+    border-bottom: 2px solid #60a5fa;
+    transform: rotate(-45deg) translate(1px,-1px);
+  }
+
+  .inc-icon-svg.no-icon {
+    background: rgba(248,113,113,0.1);
+    border: 1px solid rgba(248,113,113,0.3);
+  }
+
+  .inc-icon-svg.no-icon::after {
+    content: '×';
+    color: #f87171;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  /* ─── RECOMENDAÇÕES ─── */
+  .rec-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .rec-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 28px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    transition: all 0.3s;
+  }
+
+  .rec-card:hover {
+    border-color: rgba(37,99,235,0.25);
+    background: rgba(37,99,235,0.05);
+  }
+
+  .rec-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: rgba(37,99,235,0.3);
+    flex-shrink: 0;
+    width: 32px;
+  }
+
+  .rec-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+
+  .rec-text { color: var(--gray); font-size: 13px; line-height: 1.6; }
+
+  /* ─── PRÓXIMAS ETAPAS ─── */
+  .steps-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 680px;
+  }
+
+  .step-card {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 22px 28px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+  }
+
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: rgba(37,99,235,0.35);
+    flex-shrink: 0;
+    width: 36px;
+  }
+
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+
+  .step-text { color: var(--gray); font-size: 13px; line-height: 1.55; }
+
+  /* ─── CTA FINAL ─── */
+  .cta-final {
+    background: var(--dark);
+    border-top: 1px solid rgba(37,99,235,0.15);
+    padding: 100px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .cta-final::before {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: 50%;
+    transform: translateX(-50%);
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(37,99,235,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-final h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(26px, 4vw, 50px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta-final h2 em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--blue-royal), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .cta-final p {
+    color: var(--gray);
+    font-size: 17px;
+    margin-bottom: 40px;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta-contacts {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    margin-top: 48px;
+    flex-wrap: wrap;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--gray-light);
+    font-size: 15px;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .contact-item:hover { color: var(--blue-light); }
+
+  .contact-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: rgba(37,99,235,0.15);
+    border: 1px solid rgba(37,99,235,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding: 32px 24px;
+    text-align: center;
+    color: var(--gray);
+    font-size: 13px;
+    position: relative;
+    z-index: 1;
+  }
+
+  footer span { color: var(--blue-light); }
+
+  /* ─── REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+/* ─── RESPONSIVE COMPLETO ─── */
+
+  /* Tablet largo */
+  @media (max-width: 1024px) {
+    section { padding: 64px 28px; }
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+    .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    .invest-section { padding: 48px 36px; }
+    .nav { padding: 14px 24px; }
+  }
+
+  /* Tablet */
+  @media (max-width: 768px) {
+    /* Nav */
+    .nav { padding: 12px 20px; }
+    .nav-right a:not(.nav-cta) { display: none; }
+
+    /* Hero */
+    .hero { padding: 90px 20px 48px; }
+    .hero h1 { font-size: clamp(30px, 8vw, 48px); }
+    .hero-sub { font-size: 16px; }
+    .hero-desc { font-size: 15px; }
+    .hero-cta { flex-direction: column; align-items: center; }
+    .btn-primary, .btn-secondary { width: 100%; max-width: 320px; text-align: center; padding: 15px 24px; }
+    .logo-area img { height: 56px; }
+
+    /* Hero stats */
+    .hero-stats { gap: 24px; flex-wrap: wrap; justify-content: center; }
+    .hero-stat-sep { display: none; }
+    .hero-stat { min-width: 120px; }
+    .hero-stat-value { font-size: 24px; }
+
+    /* Sections */
+    section { padding: 52px 20px; }
+    .section-title { font-size: clamp(24px, 6vw, 36px); }
+    .section-desc { font-size: 15px; margin-bottom: 36px; }
+
+    /* Why grid */
+    .why-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .why-card { padding: 22px 18px; }
+
+    /* Phases */
+    .phase { grid-template-columns: 1fr; }
+    .phase-left { align-items: flex-start; padding: 24px 0 0; flex-direction: row; gap: 16px; align-items: center; }
+    .phase-number { font-size: 40px; }
+    .phase-right { border-left: none; border-top: 1px solid rgba(37,99,235,0.2); padding: 20px 0 32px; }
+    .phase-dot { display: none; }
+    .phase:not(:last-child) .phase-line { display: none; }
+
+    /* kw-cloud */
+    .kw-cloud { gap: 8px; }
+    .kw-tag { font-size: 12px; padding: 6px 12px; }
+
+    /* Timeline */
+    .tl-row { grid-template-columns: 120px 1fr; }
+    .tl-cell { padding: 14px 16px; font-size: 13px; }
+
+    /* Metrics */
+    .metrics-grid { grid-template-columns: 1fr 1fr; }
+
+    /* Benefits */
+    .benefits-grid { grid-template-columns: 1fr; }
+
+    /* Budget table - scroll horizontal */
+    .budget-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+    /* Invest */
+    .invest-section { padding: 36px 20px; }
+    .invest-title { font-size: clamp(16px, 5vw, 26px); }
+    .payment-options { grid-template-columns: 1fr; max-width: 100%; }
+    .includes-grid { grid-template-columns: 1fr; gap: 28px; }
+
+    /* Rec grid */
+    .rec-grid { grid-template-columns: 1fr; }
+    .steps-col { max-width: 100%; }
+
+    /* CTA final */
+    .cta-final { padding: 64px 20px; }
+    .cta-final h2 { font-size: clamp(22px, 6vw, 38px); }
+    .cta-contacts { flex-direction: column; align-items: center; gap: 16px; }
+  }
+
+  /* Mobile */
+  @media (max-width: 500px) {
+    .nav { padding: 10px 16px; }
+    .nav-logo-img { width: 38px; height: 38px; }
+    .nav-logo-img img { width: 52px; height: 52px; }
+
+    .hero { padding: 80px 16px 40px; }
+    .hero h1 { font-size: clamp(26px, 9vw, 40px); }
+    .badge { font-size: 10px; padding: 6px 14px; }
+    .logo-area img { height: 48px; }
+    .hero-stats { gap: 16px; }
+    .hero-stat-value { font-size: 20px; }
+    .hero-stat-label { font-size: 10px; }
+
+    section { padding: 40px 16px; }
+    .section-title { font-size: clamp(20px, 7vw, 30px); }
+
+    .why-grid { grid-template-columns: 1fr; }
+    .why-card { padding: 20px 16px; }
+    .metrics-grid { grid-template-columns: 1fr; }
+
+    .phase-left { flex-direction: column; gap: 8px; }
+    .phase-number { font-size: 32px; }
+    .phase-title { font-size: 17px; }
+    .phase-goal { font-size: 13px; }
+    .deliverable { font-size: 14px; }
+
+    .tl-row { grid-template-columns: 90px 1fr; }
+    .tl-cell { padding: 12px 12px; font-size: 12px; }
+
+    .invest-section { padding: 28px 16px; }
+    .invest-desc { font-size: 14px; }
+    .payment-card { padding: 24px 16px; }
+    .payment-price { font-size: 24px; }
+    .metric-card { padding: 22px 18px; }
+    .metric-value { font-size: 26px; }
+
+    .rec-card { padding: 20px 16px; }
+    .step-card { padding: 18px 16px; }
+    .benefit-item { padding: 16px 18px; }
+
+    .cta-final { padding: 48px 16px; }
+    .cta-final h2 { font-size: clamp(18px, 7vw, 30px); }
+    .cta-final p { font-size: 15px; }
+    .btn-primary { font-size: 14px; padding: 14px 20px; }
+    .contact-item { font-size: 13px; }
+  }
+
+  /* Extra small */
+  @media (max-width: 360px) {
+    .hero h1 { font-size: 24px; }
+    .section-title { font-size: 20px; }
+    .hero-stats { flex-direction: column; align-items: center; gap: 12px; }
+    .tl-row { display: flex; flex-direction: column; border-bottom: 2px solid rgba(37,99,235,0.15); }
+    .tl-cell { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.04); padding: 10px 14px; font-size: 12px; }
+    .tl-cell:first-child { background: rgba(37,99,235,0.1); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">
+    <div class="nav-logo-img">
+      <img src="Matriz_Logo_One__280_x_280_px_.png" alt="One Nexus" onerror="this.style.display='none'">
+    </div>
+  </div>
+  <div class="nav-right">
+    <a href="#escopo">Escopo</a>
+    <a href="#resultados">Resultados</a>
+    <a href="#investimento">Investimento</a>
+    <a href="https://wa.me/5521998860553" target="_blank" class="nav-cta">Fechar Proposta</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb"></div>
+
+  <div class="badge">
+    <span class="badge-dot"></span>
+    Proposta Exclusiva · Abril 2026 · Válida por 15 dias
+  </div>
+
+  <div class="logo-area">
+    <img src="Matriz_Logo_One__280_x_280_px_.png" alt="One Nexus" onerror="this.style.display='none'">
+  </div>
+
+  <h1>Tráfego Pago que<br><span>Gera Consultas</span></h1>
+  <p class="hero-sub">Dr. Leonardo Tostes + One Nexus</p>
+
+  <p class="hero-desc">
+    O Dr. Leonardo está chegando em Teresópolis com uma oportunidade única: ser o primeiro endocrinologista com presença digital forte na cidade. Nossa estratégia no Meta Ads (Instagram + Facebook) gera agendamentos desde a primeira semana.
+  </p>
+
+  <div class="hero-cta">
+    <a href="https://wa.me/5521998860553" target="_blank" class="btn-primary">Fechar Proposta Agora</a>
+    <a href="#escopo" class="btn-secondary">Ver o Plano Completo</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-value">5.000+</div>
+      <div class="hero-stat-label">Impressões esperadas</div>
+    </div>
+    <div class="hero-stat-sep"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-value">10–15</div>
+      <div class="hero-stat-label">Agendamentos em 2 meses</div>
+    </div>
+    <div class="hero-stat-sep"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-value">2 meses</div>
+      <div class="hero-stat-label">Para resultados reais</div>
+    </div>
+    <div class="hero-stat-sep"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-value">R$ 2.000</div>
+      <div class="hero-stat-label">Gestão do serviço</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- POR QUE TRÁFEGO PAGO -->
+<section>
+  <div class="section-label reveal">Estratégia</div>
+  <h2 class="section-title reveal">Por que <em>tráfego pago</em><br>é a escolha certa agora?</h2>
+  <p class="section-desc reveal">
+    Para um consultório novo na cidade, não há tempo a perder com estratégias de longo prazo. O tráfego pago entrega resultados desde a semana 1 — e cada centavo é rastreável.
+  </p>
+
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      </div>
+      <div class="why-title">Resultados Imediatos</div>
+      <p class="why-text">Não depende de SEO ou construção de autoridade. Em 7 dias o consultório já aparece para quem busca endocrinologista em Teresópolis.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </div>
+      <div class="why-title">Público Qualificado</div>
+      <p class="why-text">Os anúncios impactam pessoas na região com real potencial de se tornarem pacientes — com intenção de cuidar da saúde, não apenas curiosidade.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      </div>
+      <div class="why-title">100% Mensurável</div>
+      <p class="why-text">Cada real gasto gera dados. Sabemos exatamente quantos cliques, agendamentos e o custo por paciente captado em tempo real.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <div class="why-title">Flexível</div>
+      <p class="why-text">Ajustamos a estratégia conforme os resultados semanalmente. O que performa bem, escala. O que não performa, otimizamos.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <div class="why-title">Dupla Presença</div>
+      <p class="why-text">Instagram e Facebook trabalhando juntos — feed, stories e anúncios patrocinados em dois dos maiores canais digitais do Brasil. Estratégia de duas frentes no Meta.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </div>
+      <div class="why-title">Base para o Futuro</div>
+      <p class="why-text">Além de consultas, construímos dados: lista de pacientes, comportamentos, melhores horários — base para as próximas decisões do consultório.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ESCOPO -->
+<section id="escopo">
+  <div class="section-label reveal">Plano de Ação · 2 Meses</div>
+  <h2 class="section-title reveal">O que vamos<br><em>executar no Meta</em></h2>
+  <p class="section-desc reveal">
+    Três frentes integradas de trabalho para maximizar a captação de pacientes desde a semana 1 até a semana 9.
+  </p>
+
+  <div class="phases-wrapper">
+
+    <!-- FASE 1 -->
+    <div class="phase reveal">
+      <div class="phase-line"></div>
+      <div class="phase-left">
+        <div class="phase-number">01</div>
+        <div class="phase-tag">Meta Ads</div>
+        <div class="phase-dot"></div>
+      </div>
+      <div class="phase-right">
+        <div class="phase-title">Campanhas de Conversão — Meta Ads</div>
+        <div class="phase-goal">Gerar visibilidade e agendamentos via Instagram e Facebook segmentados para Teresópolis e região</div>
+        <div class="deliverables">
+          <div class="deliverable"><div class="deliverable-dot"></div>Criação de 5 variações de criativos estáticos para Instagram e Facebook</div>
+          <div class="deliverable"><div class="deliverable-dot"></div>Campanhas de conversão voltadas a agendamentos diretos via WhatsApp ou formulário</div>
+          <div class="deliverable"><div class="deliverable-dot"></div>A/B testing contínuo para identificar os criativos de melhor desempenho</div>
+          <div class="deliverable"><div class="deliverable-dot"></div>Rastreamento de conversões com Pixel do Meta configurado</div>
+          <div class="deliverable"><div class="deliverable-dot"></div>Gestão e otimização diária das campanhas ativas</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE 2 -->
+    <div class="phase reveal">
+      <div class="phase-line"></div>
+      <div class="phase-left">
+        <div class="phase-number">02</div>
+        <div class="phase-tag">Criativos</div>
+        <div class="phase-dot"></div>
+      </div>
+      <div class="phase-right">
+        <div class="phase-title">Produção de Criativos & Copy</div>
+        <div class="phase-goal">Peças visuais e textos estratégicos que geram autoridade e convertem o público certo em pacientes</div>
+        <div class="deliverables">
+          <div class="deliverable"><div class="deliverable-dot"></div>5 peças estáticas (imagens) criadas para feed e stories patrocinados</div>
+          <div class="deliverable"><div class="deliverable-dot"></div>Copy persuasiva em cada peça — foco na dor do paciente, solução e chamada para agendamento</div>
+          <div class="deliverable"><div class="deliverable-dot"></div>Variações de formato estático adaptadas para feed quadrado, stories e feed retangular</div>
+          <div class="deliverable"><div class="deliverable-dot"></div>Atualização dos criativos conforme os dados de performance ao longo das semanas</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE 3 -->
+    <div class="phase reveal">
+      <div class="phase-left">
+        <div class="phase-number">03</div>
+        <div class="phase-tag">Otimização</div>
+        <div class="phase-dot"></div>
+      </div>
+      <div class="phase-right">
+        <div class="phase-title">Gestão e Otimização Contínua</div>
+        <div class="phase-goal">Monitoramento ativo para extrair o máximo de cada real investido em tráfego</div>
+        <div class="deliverables">
+          <div class="deliverable"><div class="deliverable-dot"></div>Monitoramento diário de performance de todas as campanhas</div>
+          <div class="deliverable"><div class="deliverable-dot"></div>Relatórios semanais com análise de resultados, aprendizados e próximos ajustes</div>
+          <div class="deliverable"><div class="deliverable-dot"></div>Otimização de anúncios para melhorar CTR e taxa de agendamento</div>
+          <div class="deliverable"><div class="deliverable-dot"></div>Suporte técnico via WhatsApp para dúvidas e alinhamentos rápidos</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TIMELINE -->
+<section>
+  <div class="section-label reveal">Cronograma</div>
+  <h2 class="section-title reveal">9 semanas,<br><em>estruturadas para converter</em></h2>
+
+  <div class="reveal" style="overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:40px;"><div class="timeline-box" style="min-width:460px;">
+    <div class="tl-row">
+      <div class="tl-cell header">Período</div>
+      <div class="tl-cell header">Atividade</div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-cell">Semana 1</div>
+      <div class="tl-cell"><span class="tl-dot">Briefing do consultório · Produção dos criativos · Configuração do Pixel · Setup completo das campanhas no Meta</span></div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-cell">Semanas 2–8</div>
+      <div class="tl-cell"><span class="tl-dot">Campanhas Meta ao vivo · Otimização contínua · Relatórios semanais · Novos criativos conforme dados</span></div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-cell">Semana 9</div>
+      <div class="tl-cell"><span class="tl-dot">Análise final dos resultados · Relatório completo · Recomendações estratégicas para as próximas ações</span></div>
+    </div>
+  </div></div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RESULTADOS -->
+<section id="resultados">
+  <div class="section-label reveal">O que esperar</div>
+  <h2 class="section-title reveal">Metas para<br><em>os 2 meses</em></h2>
+  <p class="section-desc reveal">
+    Projeções baseadas no budget mínimo sugerido de <strong style="color:var(--blue-light)">R$ 300/mês em anúncios</strong>. Quanto maior o investimento em mídia, maior o alcance e o volume de agendamentos — o serviço de gestão permanece o mesmo.
+  </p>
+
+  <div class="metrics-grid">
+    <div class="metric-card reveal">
+      <div class="metric-value">40k–80k</div>
+      <div class="metric-label">Alcance estimado (2 meses)</div>
+    </div>
+    <div class="metric-card reveal">
+      <div class="metric-value">150–300</div>
+      <div class="metric-label">Cliques qualificados</div>
+    </div>
+    <div class="metric-card reveal">
+      <div class="metric-value">8–15</div>
+      <div class="metric-label">Agendamentos estimados</div>
+    </div>
+  </div>
+
+  <!-- TABELA DE ESCALA DE BUDGET -->
+  <div class="budget-table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+  <div class="reveal" style="border:1px solid rgba(37,99,235,0.18);border-radius:16px;overflow:hidden;margin-bottom:48px;">
+    <div style="background:rgba(37,99,235,0.08);padding:16px 28px;border-bottom:1px solid rgba(37,99,235,0.15);">
+      <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue-light);">Escala de resultados por budget de anúncios</span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;border-bottom:1px solid rgba(255,255,255,0.05);">
+      <div style="padding:14px 20px;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--blue-bright);border-right:1px solid rgba(255,255,255,0.05);">Budget/mês</div>
+      <div style="padding:14px 20px;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--blue-bright);border-right:1px solid rgba(255,255,255,0.05);">Alcance est.</div>
+      <div style="padding:14px 20px;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--blue-bright);border-right:1px solid rgba(255,255,255,0.05);">Cliques est.</div>
+      <div style="padding:14px 20px;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--blue-bright);">Agendamentos</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;border-bottom:1px solid rgba(255,255,255,0.04);">
+      <div style="padding:16px 20px;color:var(--gray-light);font-size:14px;border-right:1px solid rgba(255,255,255,0.05);">R$ 300/mês <span style="font-size:11px;color:var(--blue-light);margin-left:6px;">mínimo</span></div>
+      <div style="padding:16px 20px;color:var(--gray);font-size:14px;border-right:1px solid rgba(255,255,255,0.05);">20k–40k pessoas</div>
+      <div style="padding:16px 20px;color:var(--gray);font-size:14px;border-right:1px solid rgba(255,255,255,0.05);">75–150</div>
+      <div style="padding:16px 20px;color:var(--gray);font-size:14px;">4–8 por mês</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;border-bottom:1px solid rgba(255,255,255,0.04);background:rgba(37,99,235,0.04);">
+      <div style="padding:16px 20px;color:var(--gray-light);font-size:14px;border-right:1px solid rgba(255,255,255,0.05);">R$ 500/mês <span style="font-size:11px;color:var(--accent);margin-left:6px;">recomendado</span></div>
+      <div style="padding:16px 20px;color:var(--gray);font-size:14px;border-right:1px solid rgba(255,255,255,0.05);">35k–70k pessoas</div>
+      <div style="padding:16px 20px;color:var(--gray);font-size:14px;border-right:1px solid rgba(255,255,255,0.05);">125–250</div>
+      <div style="padding:16px 20px;color:var(--gray);font-size:14px;">7–13 por mês</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;">
+      <div style="padding:16px 20px;color:var(--gray-light);font-size:14px;border-right:1px solid rgba(255,255,255,0.05);">R$ 1.000/mês <span style="font-size:11px;color:#a78bfa;margin-left:6px;">acelerado</span></div>
+      <div style="padding:16px 20px;color:var(--gray);font-size:14px;border-right:1px solid rgba(255,255,255,0.05);">70k–140k pessoas</div>
+      <div style="padding:16px 20px;color:var(--gray);font-size:14px;border-right:1px solid rgba(255,255,255,0.05);">250–500</div>
+      <div style="padding:16px 20px;color:var(--gray);font-size:14px;">15–25 por mês</div>
+    </div>
+  </div>
+
+  </div><!-- /budget-table-wrap -->
+  <div class="benefits-grid reveal">
+    <div class="benefit-item">
+      <div class="benefit-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </div>
+      <div>
+        <div class="benefit-title">Visibilidade Imediata</div>
+        <p class="benefit-text">Aparecer nos primeiros resultados de busca desde a semana 1 em Teresópolis.</p>
+      </div>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div>
+        <div class="benefit-title">Leads Qualificados</div>
+        <p class="benefit-text">Pessoas buscando endocrinologista agora, com intenção real de agendar consulta.</p>
+      </div>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </div>
+      <div>
+        <div class="benefit-title">Agenda Preenchida</div>
+        <p class="benefit-text">Foco total em conversão — cada clique é trabalhado para virar um agendamento real.</p>
+      </div>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      </div>
+      <div>
+        <div class="benefit-title">Dados para Crescer</div>
+        <p class="benefit-text">Ao fim dos 2 meses, o Dr. Leonardo terá dados reais para as próximas decisões de marketing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- INVESTIMENTO -->
+<section id="investimento">
+  <div class="section-label reveal">Investimento</div>
+  <h2 class="section-title reveal">Proposta de<br><em>2 meses</em></h2>
+
+  <div class="invest-section reveal">
+    <div class="invest-label">Campanha Meta Ads — Dr. Leonardo Tostes · Endocrinologista · Teresópolis</div>
+    <h3 class="invest-title">Meta Ads (Instagram + Facebook) · Gestão & Otimização</h3>
+    <p class="invest-desc">O valor do serviço de gestão é fixo. O budget de anúncios é definido pelo cliente e investido diretamente na plataforma Meta — mínimo sugerido de R$ 300/mês.</p>
+
+    <div class="payment-options">
+      <div class="payment-card featured">
+        <div class="payment-name">Gestão — À Vista</div>
+        <div class="payment-price">R$ 1.800</div>
+        <div class="payment-detail">Pagamento único do serviço de gestão</div>
+        <div class="payment-badge">Economia de R$ 200</div>
+      </div>
+      <div class="payment-card">
+        <div class="payment-name">Gestão — Mensal</div>
+        <div class="payment-price">2× R$ 1.000</div>
+        <div class="payment-detail">Mês 1: R$1.000 · Mês 2: R$1.000</div>
+      </div>
+    </div>
+
+    <div class="reveal" style="background:rgba(37,99,235,0.07);border:1px solid rgba(37,99,235,0.25);border-radius:12px;padding:20px 28px;margin-bottom:36px;text-align:left;max-width:580px;margin-left:auto;margin-right:auto;">
+      <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:var(--blue-light);margin-bottom:8px;">+ Budget de Anúncios (separado)</div>
+      <p style="color:var(--gray);font-size:14px;line-height:1.6;">O investimento em mídia paga é gerenciado pela One Nexus mas cobrado separadamente — mínimo sugerido de <strong style="color:var(--white)">R$ 300/mês</strong>, podendo ser maior conforme o objetivo do cliente. Esse valor vai 100% para o Meta Ads.</p>
+    </div>
+
+    <div class="includes-grid">
+      <div>
+        <div class="includes-title yes">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          O que está incluído
+        </div>
+        <div class="include-item"><span class="inc-icon-svg yes-icon"></span>5 criativos estáticos (imagens) com copy para Instagram e Facebook</div>
+        <div class="include-item"><span class="inc-icon-svg yes-icon"></span>Configuração do Pixel do Meta e rastreamento de conversões</div>
+        <div class="include-item"><span class="inc-icon-svg yes-icon"></span>Setup completo de campanhas</div>
+        <div class="include-item"><span class="inc-icon-svg yes-icon"></span>Gestão do budget de anúncios no Meta (valor definido pelo cliente)</div>
+        <div class="include-item"><span class="inc-icon-svg yes-icon"></span>Gestão e otimização diária</div>
+        <div class="include-item"><span class="inc-icon-svg yes-icon"></span>Relatórios semanais de desempenho</div>
+        <div class="include-item"><span class="inc-icon-svg yes-icon"></span>Suporte técnico via WhatsApp</div>
+        <div class="include-item"><span class="inc-icon-svg yes-icon"></span>A/B testing de anúncios</div>
+      </div>
+      <div>
+        <div class="includes-title no">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          O que não está incluído
+        </div>
+        <div class="include-item"><span class="inc-icon-svg no-icon"></span>Website ou landing page profissional</div>
+        <div class="include-item"><span class="inc-icon-svg no-icon"></span>Conteúdo orgânico para redes sociais</div>
+        <div class="include-item"><span class="inc-icon-svg no-icon"></span>Identidade visual ou branding</div>
+        <div class="include-item"><span class="inc-icon-svg no-icon"></span>Fotografia profissional</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RECOMENDAÇÕES -->
+<section>
+  <div class="section-label reveal">Recomendações</div>
+  <h2 class="section-title reveal">Para potencializar<br><em>ainda mais os resultados</em></h2>
+  <p class="section-desc reveal">
+    O tráfego pago funciona isolado — mas combinado com estas ações complementares, a taxa de conversão pode aumentar em até 40%.
+  </p>
+
+  <div class="rec-grid">
+    <div class="rec-card reveal">
+      <div class="rec-num">01</div>
+      <div>
+        <div class="rec-title">Website Profissional</div>
+        <p class="rec-text">Uma landing page otimizada para conversão aumenta significativamente a taxa de agendamentos vindos dos anúncios. Sem ela, muitos cliques são desperdiçados.</p>
+      </div>
+    </div>
+    <div class="rec-card reveal">
+      <div class="rec-num">02</div>
+      <div>
+        <div class="rec-title">Google Meu Negócio</div>
+        <p class="rec-text">Perfil local otimizado no Google — essencial para aparecer no mapa quando alguém busca endocrinologista na cidade, complementando as campanhas Meta.</p>
+      </div>
+    </div>
+    <div class="rec-card reveal">
+      <div class="rec-num">03</div>
+      <div>
+        <div class="rec-title">Instagram com Conteúdo</div>
+        <p class="rec-text">Quem vê o anúncio vai visitar o perfil. Um Instagram ativo e profissional aumenta a credibilidade e a confiança para agendar a consulta.</p>
+      </div>
+    </div>
+    <div class="rec-card reveal">
+      <div class="rec-num">04</div>
+      <div>
+        <div class="rec-title">Proposta Completa</div>
+        <p class="rec-text">Para maximizar a chegada do Dr. Leonardo em Teresópolis, a One Nexus tem uma solução integrada com website, redes sociais e gestão completa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRÓXIMAS ETAPAS -->
+<section>
+  <div class="section-label reveal">Próximas Etapas</div>
+  <h2 class="section-title reveal">Como a gente<br><em>começa?</em></h2>
+
+  <div class="steps-col reveal">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-title">Aprovação da Proposta</div>
+        <p class="step-text">Confirmação do escopo, valores e forma de pagamento.</p>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-title">Assinatura do Contrato</div>
+        <p class="step-text">Contrato de prestação de serviços com todos os detalhes acordados.</p>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-title">Coleta de Informações</div>
+        <p class="step-text">Telefone do consultório, horários de atendimento, especialidades e diferenciais do Dr. Leonardo.</p>
+      </div>
+    </div>
+    <div class="step-card" style="background:rgba(37,99,235,0.06);border-color:rgba(37,99,235,0.25);">
+      <div class="step-num" style="color:var(--blue-royal);">4</div>
+      <div>
+        <div class="step-title" style="color:var(--blue-light);">Campanhas ao Vivo — Semana 1</div>
+        <p class="step-text">Setup completo, anúncios criados e campanhas ativas. O consultório começa a receber contatos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<div class="cta-final" id="contato">
+  <div style="position:relative; max-width:900px; margin:0 auto;">
+    <div class="reveal">
+      <div style="font-size:11px; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; color:var(--blue-bright); margin-bottom:20px;">Proposta válida por 15 dias</div>
+      <h2>Pronto para o Dr. Leonardo<br><em>ter agenda cheia?</em></h2>
+      <p>Cada semana sem tráfego pago é uma semana de pacientes indo para o concorrente. Vamos começar agora.</p>
+      <a href="https://wa.me/5521998860553" target="_blank" class="btn-primary">Fechar Proposta Agora</a>
+    </div>
+
+    <div class="cta-contacts reveal">
+      <a href="mailto:contato@onenexus.com.br" class="contact-item">
+        <div class="contact-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        contato@onenexus.com.br
+      </a>
+      <a href="https://www.onenexus.com.br" target="_blank" class="contact-item">
+        <div class="contact-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        www.onenexus.com.br
+      </a>
+      <a href="https://wa.me/5521998860553" target="_blank" class="contact-item">
+        <div class="contact-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        (21) 99886-0553
+      </a>
+    </div>
+
+    <div class="reveal" style="margin-top:60px;padding-top:40px;border-top:1px solid rgba(255,255,255,0.06);display:flex;justify-content:center;">
+      <img src="Matriz_Logo_One__280_x_280_px_.png" alt="One Nexus"
+           style="height:56px;mix-blend-mode:screen;filter:drop-shadow(0 0 16px rgba(37,99,235,0.4)) brightness(1.2);opacity:0.9;"
+           onerror="this.style.display='none'">
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Proposta preparada por <span>One Nexus Agência de Marketing</span> · Abril de 2025 · Confidencial e exclusivo para Dr. Leonardo Tostes · Endocrinologista</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Stagger children in grids
+  document.querySelectorAll('.why-grid, .metrics-grid, .benefits-grid, .rec-grid, .payment-options').forEach(parent => {
+    [...parent.children].forEach((child, i) => {
+      child.style.transitionDelay = `${i * 0.08}s`;
+    });
+  });
+</script>
+</body>
+</html>
